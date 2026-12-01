@@ -1,0 +1,18 @@
+# Systemd user service example for running Linux Security Health Monitor server.
+# Copy to ~/.config/systemd/user/lshm-server.service, set a strong token, and run:
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now lshm-server.service
+
+[Unit]
+Description=Linux Security Health Monitor Web & Collector Server
+After=network.target
+
+[Service]
+Type=simple
+Environment=LSHM_SERVER_TOKEN=change-this-to-a-long-random-token
+ExecStart=%h/.local/bin/lshm serve --host 127.0.0.1 --port 8787
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

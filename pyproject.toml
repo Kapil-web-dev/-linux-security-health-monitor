@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linux-security-health-monitor"
+version = "0.1.0"
+description = "Read-only, beginner-friendly Linux security health checks with plain-language reports"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["linux", "security", "monitoring", "learning", "read-only"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "Intended Audience :: Education",
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Education",
+  "Topic :: System :: Systems Administration",
+]
+
+[project.scripts]
+linux-security-monitor = "linux_security_monitor.cli:main"
+lshm = "linux_security_monitor.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Kapil-web-dev/-linux-security-health-monitor"
+Repository = "https://github.com/Kapil-web-dev/-linux-security-health-monitor"
+Issues = "https://github.com/Kapil-web-dev/-linux-security-health-monitor/issues"
+
+[tool.setuptools.packages.find]
+include = ["linux_security_monitor*"]

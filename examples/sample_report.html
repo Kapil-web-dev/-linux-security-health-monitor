@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux Security Health Monitor report</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --ink: #1f2933;
+  --muted: #52606d;
+  --line: #d9e2ec;
+  --ok: #166534;
+  --ok-bg: #dcfce7;
+  --attention: #9a3412;
+  --attention-bg: #ffedd5;
+  --unknown: #475569;
+  --unknown-bg: #e2e8f0;
+  --na: #475569;
+  --na-bg: #f1f5f9;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --ink: #e2e8f0;
+    --muted: #a8b3c2;
+    --line: #334155;
+    --ok-bg: #14351f;
+    --attention-bg: #3b1d0d;
+    --unknown-bg: #293548;
+    --na-bg: #253041;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 960px; margin: 0 auto; }
+header.page-header, .summary, .check {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+header.page-header { padding: 1.5rem 1.75rem; margin-bottom: 1rem; }
+h1 { margin: 0 0 .4rem; font-size: 1.75rem; }
+h2 { margin: 0 0 .8rem; font-size: 1.3rem; }
+h3 { margin: 0; font-size: 1.08rem; }
+h4 { margin: .9rem 0 .35rem; font-size: .92rem; color: var(--muted); }
+p { margin: .5rem 0; }
+.meta, .distro { color: var(--muted); margin: .2rem 0; }
+.notice {
+  border-left: 4px solid #2563eb;
+  background: rgba(37, 99, 235, .08);
+  padding: .8rem 1rem;
+  margin: 1rem 0;
+  border-radius: 4px;
+}
+.summary { padding: 1.25rem 1.75rem; margin-bottom: 1rem; }
+.summary .overall { font-size: 1.05rem; font-weight: 700; margin-bottom: .6rem; }
+.summary ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+.check { padding: 1.2rem 1.5rem; margin-bottom: .8rem; }
+.check-header { display: flex; gap: 1rem; align-items: center; justify-content: space-between; }
+.badge {
+  display: inline-block;
+  padding: .15rem .55rem;
+  border-radius: 999px;
+  font-size: .82rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.badge.status-ok, .status-ok .badge, .overall.status-ok { background: var(--ok-bg); color: var(--ok); }
+.badge.status-attention, .status-attention .badge, .overall.status-attention { background: var(--attention-bg); color: var(--attention); }
+.badge.status-unknown, .status-unknown .badge, .overall.status-unknown { background: var(--unknown-bg); color: var(--unknown); }
+.badge.status-not-applicable, .status-not-applicable .badge, .overall.status-not-applicable { background: var(--na-bg); color: var(--na); }
+.finding { font-size: 1.04rem; font-weight: 600; }
+.explanation { color: var(--muted); }
+ul { padding-left: 1.35rem; }
+.check ul li { margin: .25rem 0; color: var(--muted); }
+footer { color: var(--muted); font-size: .9rem; margin-top: 1.5rem; }
+@media (max-width: 600px) {
+  body { padding: 1rem .6rem; }
+  header.page-header, .summary, .check { padding: 1rem; }
+  .check-header { align-items: flex-start; flex-direction: column; gap: .4rem; }
+}
+</style>
+</head>
+<body>
+<main>
+<header class="page-header">
+  <h1>Linux Security Health Monitor</h1>
+  <p class="meta">Version 0.1.0 &middot; Generated 2026-06-15 10:30:00 -0400 (EDT)</p>
+  <p class="distro">Distribution: Ubuntu 24.04.1 LTS (Sample Data) (ID: ubuntu, version: 24.04)</p>
+  <div class="notice">These are informational checks, not a complete security audit.</div>
+</header>
+<section class="summary">
+  <h2>Summary</h2>
+  <p class="overall status-attention">Overall: Needs attention</p>
+  <ul><li><span class="badge status-ok">OK</span> <strong>3</strong></li><li><span class="badge status-attention">Needs attention</span> <strong>1</strong></li><li><span class="badge status-unknown">Unknown</span> <strong>1</strong></li><li><span class="badge status-not-applicable">Not applicable</span> <strong>1</strong></li></ul>
+</section>
+<section aria-label="Checks">
+<article class="check status-ok">
+  <header class="check-header">
+    <h3>Disk space</h3>
+    <span class="badge">OK</span>
+  </header>
+  <p class="finding">All 2 checked filesystems have at least 15.0% free space: / (61.5% free, 38.5% used), /home (42.0% free, 58.0% used).</p>
+  <p class="explanation"><strong>Why this matters:</strong> Free space is available above the configured threshold. This reduces the chance that updates or logs fail because the disk is full.</p>
+  <h4>Limitations</h4><ul><li>Only local, persistent filesystem types are included. Network, virtual, temporary, container, snapshot, and duplicate mounts are skipped.</li><li>Free space is calculated as free bytes divided by total bytes. Reserved filesystem blocks can make a non-root user see less usable space than this percentage suggests.</li></ul>
+</article><article class="check status-ok">
+  <header class="check-header">
+    <h3>Firewall</h3>
+    <span class="badge">OK</span>
+  </header>
+  <p class="finding">A firewall appears active (reported by: ufw).</p>
+  <p class="explanation"><strong>Why this matters:</strong> At least one available firewall tool reported active filtering or an nftables ruleset. This is evidence of a firewall, but it does not prove that the rules are complete or correct for this host.</p>
+  <h4>Limitations</h4><ul><li>A firewall command being installed is not evidence that filtering is active. Only actual status output is used.</li><li>This check reads status only. It does not evaluate whether firewall rules are complete, correctly ordered, or suited to this computer.</li></ul>
+</article><article class="check status-attention">
+  <header class="check-header">
+    <h3>Automatic security updates</h3>
+    <span class="badge">Needs attention</span>
+  </header>
+  <p class="finding">APT automatic upgrades are switched off.</p>
+  <p class="explanation"><strong>Why this matters:</strong> The APT periodic setting indicates that unattended upgrades are disabled. Security updates can still be installed manually, and an organisation may manage updates centrally. This tool will not enable them for you.</p>
+  <h4>Limitations</h4><ul><li>Only /etc/apt/apt.conf.d/20auto-upgrades was read; other APT configuration files can add or override settings.</li><li>This check does not run updates, verify their success, or change any configuration.</li></ul>
+</article><article class="check status-ok">
+  <header class="check-header">
+    <h3>Administrator accounts</h3>
+    <span class="badge">OK</span>
+  </header>
+  <p class="finding">2 accounts with a local administrative indicator: example-admin, root.</p>
+  <p class="explanation"><strong>Why this matters:</strong> These accounts are in the sudo or wheel group, or have UID 0. Membership suggests they can gain administrative access, but the effective policy depends on sudoers/polkit configuration and central identity services.</p>
+  <h4>Limitations</h4><ul><li>Group membership is an indicator, not proof of effective administrative access.</li><li>Only local /etc/group and /etc/passwd were read. Password hashes (/etc/shadow) and personal fields were never opened or reported.</li></ul>
+</article><article class="check status-not-applicable">
+  <header class="check-header">
+    <h3>SSH server</h3>
+    <span class="badge">Not applicable</span>
+  </header>
+  <p class="finding">The OpenSSH server does not appear to be installed.</p>
+  <p class="explanation"><strong>Why this matters:</strong> No standard sshd executable was found, so there is no local SSH server service to assess. This does not mean the computer cannot use an SSH client.</p>
+  <h4>Limitations</h4><ul><li>It does not read /etc/ssh/sshd_config and does not assess passwords, keys, root login, ciphers, or other authentication policy.</li><li>It does not connect to the network or attempt a login.</li></ul>
+</article><article class="check status-unknown">
+  <header class="check-header">
+    <h3>Failed logins</h3>
+    <span class="badge">Unknown</span>
+  </header>
+  <p class="finding">Authentication logs could not be read.</p>
+  <p class="explanation"><strong>Why this matters:</strong> The check found no readable auth.log or secure file, and the system journal was unavailable or not readable. Report this as an access limitation, not as proof that there were no failures.</p>
+  <h4>Limitations</h4><ul><li>The report never includes raw log lines, usernames, IP addresses, or hostnames. Only aggregate counts are retained.</li><li>Could not read /var/log/auth.log: Permission denied.</li></ul>
+</article>
+</section>
+<footer>
+  <h2>Notes</h2>
+  <ul><li>These are informational checks, not a complete security audit. The program is read-only: it does not change settings, start or stop services, install packages, or use sudo. A result marked Unknown means the check could not be completed, not that the system is safe or unsafe.</li></ul>
+  <p>Report type: system-check</p>
+</footer>
+</main>
+</body>
+</html>

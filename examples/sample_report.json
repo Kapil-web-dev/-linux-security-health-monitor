@@ -1,0 +1,161 @@
+{
+  "tool": {
+    "name": "Linux Security Health Monitor",
+    "version": "0.1.0"
+  },
+  "report_type": "system-check",
+  "generated_at": "2026-06-15T10:30:00-04:00",
+  "generated_at_local": "2026-06-15 10:30:00 -0400 (EDT)",
+  "distribution": {
+    "id": "ubuntu",
+    "name": "Ubuntu",
+    "version": "24.04",
+    "pretty_name": "Ubuntu 24.04.1 LTS (Sample Data)",
+    "id_like": [
+      "debian"
+    ],
+    "family": "debian",
+    "detection_error": null
+  },
+  "summary": {
+    "overall": "Needs attention",
+    "total_checks": 6,
+    "counts": {
+      "OK": 3,
+      "Needs attention": 1,
+      "Unknown": 1,
+      "Not applicable": 1
+    }
+  },
+  "checks": [
+    {
+      "name": "Disk space",
+      "status": "OK",
+      "finding": "All 2 checked filesystems have at least 15.0% free space: / (61.5% free, 38.5% used), /home (42.0% free, 58.0% used).",
+      "explanation": "Free space is available above the configured threshold. This reduces the chance that updates or logs fail because the disk is full.",
+      "limitations": [
+        "Only local, persistent filesystem types are included. Network, virtual, temporary, container, snapshot, and duplicate mounts are skipped.",
+        "Free space is calculated as free bytes divided by total bytes. Reserved filesystem blocks can make a non-root user see less usable space than this percentage suggests."
+      ],
+      "details": {
+        "threshold_percent": 15.0,
+        "filesystems": [
+          {
+            "mountpoint": "/",
+            "device": "/dev/vda1",
+            "filesystem_type": "ext4",
+            "total_bytes": 42949672960,
+            "used_bytes": 16535624090,
+            "free_bytes": 26414048870,
+            "free_percent": 61.5,
+            "used_percent": 38.5,
+            "low_free": false
+          },
+          {
+            "mountpoint": "/home",
+            "device": "/dev/vdb1",
+            "filesystem_type": "ext4",
+            "total_bytes": 107374182400,
+            "used_bytes": 62277025792,
+            "free_bytes": 45097156608,
+            "free_percent": 42.0,
+            "used_percent": 58.0,
+            "low_free": false
+          }
+        ],
+        "skipped_count": 0
+      }
+    },
+    {
+      "name": "Firewall",
+      "status": "OK",
+      "finding": "A firewall appears active (reported by: ufw).",
+      "explanation": "At least one available firewall tool reported active filtering or an nftables ruleset. This is evidence of a firewall, but it does not prove that the rules are complete or correct for this host.",
+      "limitations": [
+        "A firewall command being installed is not evidence that filtering is active. Only actual status output is used.",
+        "This check reads status only. It does not evaluate whether firewall rules are complete, correctly ordered, or suited to this computer."
+      ],
+      "details": {
+        "tools": [
+          {
+            "tool": "ufw",
+            "state": "active",
+            "detail": "ufw reports: Status: active"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Automatic security updates",
+      "status": "Needs attention",
+      "finding": "APT automatic upgrades are switched off.",
+      "explanation": "The APT periodic setting indicates that unattended upgrades are disabled. Security updates can still be installed manually, and an organisation may manage updates centrally. This tool will not enable them for you.",
+      "limitations": [
+        "Only /etc/apt/apt.conf.d/20auto-upgrades was read; other APT configuration files can add or override settings.",
+        "This check does not run updates, verify their success, or change any configuration."
+      ],
+      "details": {
+        "mechanism": "APT periodic / unattended-upgrades",
+        "config_value": "0",
+        "package_detected": true
+      }
+    },
+    {
+      "name": "Administrator accounts",
+      "status": "OK",
+      "finding": "2 accounts with a local administrative indicator: example-admin, root.",
+      "explanation": "These accounts are in the sudo or wheel group, or have UID 0. Membership suggests they can gain administrative access, but the effective policy depends on sudoers/polkit configuration and central identity services.",
+      "limitations": [
+        "Group membership is an indicator, not proof of effective administrative access.",
+        "Only local /etc/group and /etc/passwd were read. Password hashes (/etc/shadow) and personal fields were never opened or reported."
+      ],
+      "details": {
+        "groups_checked": [
+          "sudo",
+          "wheel"
+        ],
+        "groups_present": [
+          "sudo"
+        ],
+        "group_member_counts": {
+          "sudo": 1
+        },
+        "admin_accounts": [
+          "example-admin",
+          "root"
+        ]
+      }
+    },
+    {
+      "name": "SSH server",
+      "status": "Not applicable",
+      "finding": "The OpenSSH server does not appear to be installed.",
+      "explanation": "No standard sshd executable was found, so there is no local SSH server service to assess. This does not mean the computer cannot use an SSH client.",
+      "limitations": [
+        "It does not read /etc/ssh/sshd_config and does not assess passwords, keys, root login, ciphers, or other authentication policy.",
+        "It does not connect to the network or attempt a login."
+      ],
+      "details": {
+        "installed": false,
+        "executable": null
+      }
+    },
+    {
+      "name": "Failed logins",
+      "status": "Unknown",
+      "finding": "Authentication logs could not be read.",
+      "explanation": "The check found no readable auth.log or secure file, and the system journal was unavailable or not readable. Report this as an access limitation, not as proof that there were no failures.",
+      "limitations": [
+        "The report never includes raw log lines, usernames, IP addresses, or hostnames. Only aggregate counts are retained.",
+        "Could not read /var/log/auth.log: Permission denied."
+      ],
+      "details": {
+        "window_hours": 24.0,
+        "threshold": 10
+      }
+    }
+  ],
+  "notes": [
+    "These are informational checks, not a complete security audit. The program is read-only: it does not change settings, start or stop services, install packages, or use sudo. A result marked Unknown means the check could not be completed, not that the system is safe or unsafe."
+  ]
+}
